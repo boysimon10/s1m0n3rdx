@@ -39,12 +39,29 @@ Copy `.env.example` to `.env` and fill in your values.
 
 ## Themes
 
-The site ships three themes. Only **manga** is live, at the root URLs. **modern** and **classic** are kept in the code for reuse:
+The site ships three themes. Only **manga** is live, at the root URLs. **modern** and **classic** are not reachable on the site anymore, but their code is still here if you want to reuse one.
 
-- enable them in `src/themes/enabled.ts`, e.g. `["manga", "modern", "classic"]`;
-- their pages live in `src/themes/<theme>/pages/{en,fr}` and are served under `/modern` and `/classic` (`/fr/modern`, `/fr/classic`);
-- the theme switcher appears in the header as soon as more than one theme is enabled;
-- while a theme is disabled, the build writes a `_redirects` file that sends its old URLs to the manga page.
+### Where they are
+
+| Theme | Code | URLs once enabled |
+| :--- | :--- | :--- |
+| manga | `src/themes/manga/` + `src/pages/` | `/`, `/fr` |
+| modern | `src/themes/modern/` | `/modern`, `/fr/modern` |
+| classic | `src/themes/classic/` | `/classic`, `/fr/classic` |
+
+Each theme folder has `layouts/`, `views/` and `components/`. For modern and classic, the routes are in `pages/en/` and `pages/fr/` inside the theme folder (not in `src/pages/`). Colors and fonts live in `panda.config.ts`, under the `_classic` / `_manga` conditions (modern is the base value).
+
+### Try them locally
+
+1. In `src/themes/enabled.ts`, set `export const enabledThemes: Theme[] = ["manga", "modern", "classic"];` Keep `"manga"`, it is always served at the root; add one or both of the others.
+2. Run `npm run dev` and open `localhost:4321/modern` or `localhost:4321/classic`.
+3. The theme switcher (1 · 2 · 3) shows up in the header as soon as more than one theme is enabled.
+
+Only the manga pages go in the sitemap and every theme points its canonical to the manga URL, so enabling the others doesn't create duplicate content.
+
+### While they are disabled
+
+Their pages are not built, and the build writes `dist/_redirects` so old links (`/modern/about`, `/fr/classic/blog`…) send visitors to the manga page with a 301. Redirects only work once deployed on Cloudflare: in `npm run dev`, those URLs return a 404.
 
 ## Docs
 
