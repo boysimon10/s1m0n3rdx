@@ -33,9 +33,9 @@ const contractKey = (c: string) => `contract.${c.toLowerCase().replace(/[^a-z]/g
           <span class={css({ fontFamily: "mono", fontWeight: "500", fontSize: "11px", lineHeight: "1.3", color: "textMuted", textAlign: "right" })}>No. 0001<br />{site.location}, SN</span>
         </div>
         <div class={css({ position: "relative", aspectRatio: "1", border: "3px solid {colors.border}", overflow: "hidden", bg: "bg" })}>
-          <Image src={site.avatar} alt={site.author} width={360} height={360} densities={[1, 2]} class={css({ w: "100%", h: "100%", objectFit: "cover", filter: "grayscale(1) contrast(1.2)" })} />
+          <Image src={site.avatar} alt={site.author} width={360} height={360} densities={[1, 2]} class={css({ w: "100%", h: "100%", objectFit: "cover" })} />
           <div class={css({ position: "absolute", inset: "0", backgroundImage: "radial-gradient({colors.border} 1px, transparent 1.4px)", backgroundSize: "6px 6px", mixBlendMode: "multiply", opacity: "0.35", maskImage: "linear-gradient(to top, #000, transparent 60%)" })}></div>
-          <span class={css({ position: "absolute", right: "10px", bottom: "10px", py: "6px", px: "10px", bg: "accent", color: "accentFg", border: "2.5px solid {colors.border}", fontFamily: "mono", fontWeight: "600", fontSize: "12px", lineHeight: "1", transform: "rotate(-4deg)" })}>DEAD OR ALIVE</span>
+          <span class={css({ position: "absolute", right: "10px", bottom: "10px", py: "6px", px: "10px", bg: "text", color: "inverse", border: "2.5px solid {colors.inverse}", fontFamily: "mono", fontWeight: "600", fontSize: "12px", lineHeight: "1", transform: "rotate(-4deg)" })}>DEAD OR ALIVE</span>
         </div>
         <div class={css({ display: "flex", flexDir: "column", gap: "4px", textAlign: "center" })}>
           <span class={css({ fontFamily: "display", fontWeight: "900", fontSize: "clamp(24px, 3vw, 30px)", lineHeight: "1", letterSpacing: "-0.03em" })}>SIMON M. A. DIOUF</span>

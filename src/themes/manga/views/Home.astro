@@ -57,7 +57,7 @@ const projects = (await getProjects()).slice(0, 3);
             height={230}
             densities={[1, 2]}
             loading="eager"
-            class={css({ position: "relative", w: "clamp(132px, 18vw, 230px)", h: "clamp(132px, 18vw, 230px)", objectFit: "cover", rounded: "full", border: "4px solid {colors.border}", bg: "text", filter: "grayscale(1) contrast(1.15)" })}
+            class={css({ position: "relative", w: "clamp(132px, 18vw, 230px)", h: "clamp(132px, 18vw, 230px)", objectFit: "cover", rounded: "full", border: "4px solid {colors.border}", bg: "text" })}
           />
           <Sfx text="ドン" size="clamp(54px, 7vw, 92px)" rotate={9} class={css({ position: "absolute", right: "clamp(12px, 2vw, 22px)", top: "clamp(10px, 1.4vw, 14px)" })} />
         </div>

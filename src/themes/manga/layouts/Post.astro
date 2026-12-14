@@ -141,7 +141,7 @@ const sideLink = css({ fontFamily: "mono", fontWeight: "500", fontSize: "13px", 
   ) : (
     <div class={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "clamp(24px, 4vw, 40px)", py: "clamp(8px, 2vw, 24px)", md: { gridTemplateColumns: "160px minmax(0, 760px)", justifyContent: "center", alignItems: "start" } })}>
       <div class={css({ display: "flex", alignItems: "center", gap: "12px", md: { flexDir: "column", pt: "120px" } })}>
-        <Image src={site.avatar} alt="" width={120} height={120} densities={[1, 2]} class={css({ w: "clamp(64px, 10vw, 120px)", h: "clamp(64px, 10vw, 120px)", rounded: "full", border: "4px solid {colors.border}", objectFit: "cover", filter: "grayscale(1) contrast(1.15)" })} />
+        <Image src={site.avatar} alt="" width={120} height={120} densities={[1, 2]} class={css({ w: "clamp(64px, 10vw, 120px)", h: "clamp(64px, 10vw, 120px)", rounded: "full", border: "4px solid {colors.border}", objectFit: "cover" })} />
         {date && <span class={cx(navMono, css({ color: "textMuted" }))}>{formatDate(date, lang)}</span>}
       </div>
       <div class={css({ display: "flex", flexDir: "column", gap: "28px", minW: "0" })}>
