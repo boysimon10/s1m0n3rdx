@@ -26,7 +26,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     role: "Software Engineer",
-    company: "Made In Senegal Center",
+    company: "Trade Point Sénégal",
     url: "https://misen.sn",
     contractType: contractType.FULL_TIME,
     period: "Jan. 2026 - Present",
@@ -43,7 +43,7 @@ export const experience: Experience[] = [
   },
   {
     role: "Co-founder & Software Engineer",
-    company: "MonaxTech",
+    company: "Monax Tech",
     url: "https://monaxtech.com",
     contractType: contractType.INDEPENDENT,
     period: "Jul. 2024 - Present",
@@ -74,7 +74,7 @@ export const experience: Experience[] = [
       { label: "Flask", icon: "siFlask", iconSource: "si" },
       { label: "OpenAI", icon: "OpenAI", iconSource: "dev" },
     ],
-  },
+  }, 
   {
     role: "Full-Stack Developer",
     company: "Senyone SAS",
