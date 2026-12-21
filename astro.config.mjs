@@ -131,7 +131,7 @@ export default defineConfig({
             filter: (page) => !/^\/(fr\/)?(classic|modern)(\/|$)/.test(new URL(page).pathname),
             i18n: {
               defaultLocale: "en",
-              locales: { en: "en-US", fr: "fr-FR" },
+              locales: { en: "en", fr: "fr" },
             },
           }),
         ]),

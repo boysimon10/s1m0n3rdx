@@ -9,12 +9,13 @@ interface Props {
   description?: string;
   ogImage?: string;
   published?: Date;
+  translationUrl?: string;
 }
 
-const { title, description, ogImage, published } = Astro.props;
+const { title, description, ogImage, published, translationUrl } = Astro.props;
 ---
 
-<Base title={title} description={description} ogImage={ogImage} published={published} theme="manga">
+<Base title={title} description={description} ogImage={ogImage} published={published} translationUrl={translationUrl} theme="manga">
   <div
     class={css({
       maxW: "container",

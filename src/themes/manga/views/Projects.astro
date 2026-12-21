@@ -12,7 +12,7 @@ const projects = await getProjects();
 const title = lang === "fr" ? "Projets" : "Projects";
 ---
 
-<Page title={title}>
+<Page title={t("meta.projects.title")} description={t("meta.projects.description")}>
   <div class={css({ display: "flex", flexDir: "column", gap: "14px" })}>
     <div class={css({ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "8px 14px", pb: "14px", borderBottom: "3px solid {colors.border}" })}>
       <h1 class={pageTitle}>{title}</h1>

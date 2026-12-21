@@ -24,7 +24,7 @@ const abilities: { label: string; icon: string; iconSource: IconSource }[] = [
 const contractKey = (c: string) => `contract.${c.toLowerCase().replace(/[^a-z]/g, "")}` as Parameters<typeof t>[0];
 ---
 
-<Page title={title}>
+<Page title={t("meta.about.title")} description={t("meta.about.description")}>
   <div class={css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "clamp(32px, 4vw, 48px)", alignItems: "start", lg: { gridTemplateColumns: "400px minmax(0, 1fr)" } })}>
     <div class={css({ w: "100%", maxW: "420px", mx: "auto", lg: { position: "sticky", top: "24px", mx: "0" } })}>
       <div class={cx(panel, css({ display: "flex", flexDir: "column", gap: "14px", p: "20px", boxShadow: "8px 8px 0 {colors.accent}", transform: "rotate(-1.5deg)" }))}>
