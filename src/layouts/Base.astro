@@ -48,7 +48,7 @@ const siteURL = new URL("/", Astro.site ?? Astro.url).href;
 const person = {
   "@type": "Person",
   name: site.author,
-  alternateName: site.name,
+  alternateName: [site.name, "Simon Marcel Amad Diouf"],
   url: siteURL,
   jobTitle: lang === "fr" ? site.role_fr : site.role,
   address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "SN" },
