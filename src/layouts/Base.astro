@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { cleanPath, getLangFromUrl, getThemePath, type Theme } from "../i18n";
+import { cleanPath, getAlternatePath, getLangFromUrl, getThemePath, type Theme } from "../i18n";
 import { underConstruction } from "../utils/construction";
 import { site, socials } from "../data/site";
 import UnderConstruction from "../themes/modern/views/UnderConstruction.astro";
@@ -13,6 +13,8 @@ interface Props {
   theme?: Theme;
   // articles only, adds BlogPosting structured data
   published?: Date;
+  // slugs differ between languages: articles pass the URL of their translation
+  translationUrl?: string;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   ogImage,
   theme: requestedTheme = "modern",
   published,
+  translationUrl,
 } = Astro.props;
 
 const theme: Theme = underConstruction ? "modern" : requestedTheme;
@@ -35,10 +38,15 @@ const siteTitle = "s1m0n3rdx";
 const isHome = title === siteTitle;
 const homeTitle = lang === "fr" ? `${site.author} · Ingénieur logiciel à ${site.location}` : `${site.author} · Software Engineer in ${site.location}`;
 const fullTitle = underConstruction ? siteTitle : isHome ? homeTitle : `${title} - ${siteTitle}`;
+const mangaPath = getThemePath(cleanPath(Astro.url.pathname), "manga");
 // every theme shows the same content: the manga version (root URLs) is the canonical one
 const canonicalURL =
   Astro.props.canonicalURL ??
-  new URL(getThemePath(cleanPath(Astro.url.pathname), "manga"), Astro.site ?? Astro.url).href;
+  new URL(mangaPath, Astro.site ?? Astro.url).href;
+
+const hasOwnSlug = /^(\/fr)?\/(blog|void)\/.+/.test(mangaPath);
+const alternatePath = translationUrl ?? (hasOwnSlug ? undefined : getAlternatePath(mangaPath, lang === "fr" ? "en" : "fr"));
+const alternateURL = alternatePath && !underConstruction && !mangaPath.endsWith("/404") ? new URL(alternatePath, Astro.site ?? Astro.url).href : undefined;
 
 // link previews need an absolute image URL
 const ogImageURL = new URL(underConstruction || !ogImage ? "/og.png" : ogImage, Astro.site ?? Astro.url).href;
@@ -50,6 +58,7 @@ const person = {
   name: site.author,
   alternateName: [site.name, "Simon Marcel Amad Diouf"],
   url: siteURL,
+  image: new URL(site.avatar.src, siteURL).href,
   jobTitle: lang === "fr" ? site.role_fr : site.role,
   address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "SN" },
   sameAs: socials.filter(({ href }) => href.startsWith("https://")).map(({ href }) => href),
@@ -90,6 +99,13 @@ const fonts = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {alternateURL && (
+      <>
+        <link rel="alternate" hreflang={lang} href={canonicalURL} />
+        <link rel="alternate" hreflang={lang === "fr" ? "en" : "fr"} href={alternateURL} />
+        <link rel="alternate" hreflang="x-default" href={lang === "fr" ? alternateURL : canonicalURL} />
+      </>
+    )}
 
     <!-- Open Graph -->
     <meta property="og:title" content={fullTitle} />

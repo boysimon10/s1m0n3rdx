@@ -22,7 +22,7 @@ const rowArtist = css({ alignSelf: "flex-start", maxW: "100%", fontSize: "13.5px
 const rowMeta = css({ flex: "none", fontFamily: "mono", fontWeight: "500", fontSize: "12px", lineHeight: "1", color: "textMuted" });
 ---
 
-<Page title={lang === "fr" ? "Musique" : "Music"}>
+<Page title={t("meta.music.title")} description={t("meta.music.description")}>
   <div
     data-music
     data-state="loading"
